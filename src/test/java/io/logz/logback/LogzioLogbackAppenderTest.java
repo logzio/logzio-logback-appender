@@ -10,6 +10,9 @@ import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import io.opentelemetry.sdk.trace.SpanProcessor;
+import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
+import io.opentelemetry.sdk.trace.export.SpanExporter;
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.AbstractPatternJsonProvider;
 import net.logstash.logback.composite.loggingevent.LogLevelJsonProvider;
@@ -79,8 +82,10 @@ public class LogzioLogbackAppenderTest extends BaseLogbackAppenderTest {
      * @return A ready-to-use {@link OpenTelemetry} instance.
      */
     protected OpenTelemetry initOpenTelemetry() {
+        SpanProcessor defaultNoOpProcessor = SimpleSpanProcessor.create(SpanExporter.composite());
         SdkTracerProvider sdkTracerProvider =
                 SdkTracerProvider.builder()
+                        .addSpanProcessor(defaultNoOpProcessor)
                         .build();
 
         OpenTelemetrySdk sdk =

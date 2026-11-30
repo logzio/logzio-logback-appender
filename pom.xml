@@ -6,7 +6,7 @@
 
     <groupId>io.logz.logback</groupId>
     <artifactId>logzio-logback-appender</artifactId>
-    <version>2.5.0</version>
+    <version>2.5.1</version>
 
     <packaging>jar</packaging>
     <name>Logz.io Logback Appender</name>
@@ -36,8 +36,13 @@
     </scm>
 
     <properties>
-        <logzio-sender-version>2.4.0</logzio-sender-version>
+        <logzio-sender-version>2.4.2</logzio-sender-version>
         <jacoco.version>0.8.16</jacoco.version>
+        <logback-version>1.6.8</logback-version>
+        <guava-version>33.8.0-jre</guava-version>
+        <junit-version>4.13.2</junit-version>
+        <logstash-logback-encoder-version>9.0</logstash-logback-encoder-version>
+        <jackson-databind-version>3.3.0</jackson-databind-version>
     </properties>
     <distributionManagement>
         <snapshotRepository>
@@ -134,6 +139,7 @@
                 <configuration>
                     <minimizeJar>true</minimizeJar>
                     <createDependencyReducedPom>true</createDependencyReducedPom>
+                    <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
                     <relocations>
                         <relocation>
                             <pattern>io.logz.sender</pattern>
@@ -210,13 +216,13 @@
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.6.8</version>
+            <version>${logback-version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>33.8.0-jre</version>
+            <version>${guava-version}</version>
         </dependency>
         <dependency>
             <groupId>io.logz.sender</groupId>
@@ -227,13 +233,26 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.13.2</version>
+            <version>${junit-version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>net.logstash.logback</groupId>
             <artifactId>logstash-logback-encoder</artifactId>
-            <version>9.0</version>
+            <version>${logstash-logback-encoder-version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <!-- Transitive Jackson 3.0.1 has known vulnerabilities; a patched version is declared below -->
+                <exclusion>
+                    <groupId>tools.jackson.core</groupId>
+                    <artifactId>jackson-databind</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson-databind-version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
