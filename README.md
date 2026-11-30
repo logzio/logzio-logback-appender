@@ -14,7 +14,7 @@ JDK 11 and above:
 <dependency>
     <groupId>io.logz.logback</groupId>
     <artifactId>logzio-logback-appender</artifactId>
-    <version>2.5.0</version>
+    <version>2.5.1</version>
 </dependency>
 ```
 
@@ -33,7 +33,7 @@ Logback appender also requires logback classic:
 <dependency>
     <groupId>ch.qos.logback</groupId>
     <artifactId>logback-classic</artifactId>
-    <version>1.5.18</version>
+    <version>1.6.8</version>
 </dependency>
 ```
 
@@ -227,6 +227,10 @@ If you're sending traces with OpenTelemetry instrumentation (auto or manual), yo
   ```
 
 ### Release notes
+- 2.5.1
+  - Security: updated LogzioSender version to `2.4.2` (upgrades OpenTelemetry to `1.68.0`, fixes CVE-2026-118259 / GHSA-ccrj-gw8r-854m).
+  - Override vulnerable transitive Jackson `3.0.1` (test scope only) with `3.3.0`.
+  - Upgrade the Maven wrapper (Maven `3.9.16`).
 - 2.5.0
   - Updated LogzioSender version to `2.4.0`.
   - Upgrade dependencies.
