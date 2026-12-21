@@ -38,11 +38,11 @@
     <properties>
         <logzio-sender-version>2.4.2</logzio-sender-version>
         <jacoco.version>0.8.16</jacoco.version>
-        <logback-version>1.6.8</logback-version>
+        <logback-version>1.6.10</logback-version>
         <guava-version>33.8.0-jre</guava-version>
         <junit-version>4.13.2</junit-version>
         <logstash-logback-encoder-version>9.0</logstash-logback-encoder-version>
-        <jackson-databind-version>3.3.0</jackson-databind-version>
+        <jackson-databind-version>3.3.1</jackson-databind-version>
     </properties>
     <distributionManagement>
         <snapshotRepository>
